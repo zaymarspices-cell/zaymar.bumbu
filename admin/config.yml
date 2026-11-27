@@ -1,0 +1,31 @@
+backend:
+  name: github
+  repo: zaymarspices-cell/zaymar.bumbu
+  branch: main
+  # Login OAuth belum aktif sampai endpoint OAuth dipasang.
+  base_url: https://GANTI-DENGAN-OAUTH-ENDPOINT
+  auth_endpoint: auth
+
+media_folder: "uploads"
+public_folder: "/uploads"
+
+site_url: https://zaymar-bumbu.vercel.app
+display_url: https://zaymar-bumbu.vercel.app
+
+collections:
+  - name: "produk"
+    label: "Produk"
+    files:
+      - name: "katalog"
+        label: "Katalog Produk"
+        file: "content/products.json"
+        format: "json"
+        fields:
+          - label: "Daftar Produk"
+            name: "items"
+            widget: "list"
+            fields:
+              - { label: "Nama Produk", name: "name", widget: "string" }
+              - { label: "Deskripsi", name: "description", widget: "text", required: false }
+              - { label: "Harga", name: "price", widget: "string", required: false }
+              - { label: "Foto Produk", name: "image", widget: "image", required: false }
